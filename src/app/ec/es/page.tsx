@@ -1,4 +1,4 @@
-import { FutureHome } from "@/components/home/FutureHome";
+import { ConversionLanding } from "@/components/pricing/ConversionLanding";
 import { homeMetadata } from "@/lib/homeMetadata";
 export const metadata = homeMetadata("es", "ec");
-export default function EcuadorSpanishPage() { return <FutureHome locale="es" market="ec"/>; }
+export default function EcuadorSpanishPage() { return <ConversionLanding locale="es" market="ec"/>; }
