@@ -40,3 +40,124 @@ button, input, textarea, select { font: inherit; }
 
 /* Shared market and language controls. Market and language remain independent. */
 .desktop-market-controls,.mobile-market-controls{display:flex;align-items:center;gap:6px}.mobile-market-controls{display:none}.market-switcher,.language-switcher{position:relative}.market-trigger,.language-trigger{display:inline-flex;align-items:center;gap:6px;border:1px solid #c8def6;border-radius:10px;background:#fff;padding:8px 10px;color:#173554;font:inherit;font-size:.76rem;font-weight:800;white-space:nowrap;cursor:pointer}.market-trigger:hover,.market-trigger:focus-visible,.language-trigger:hover,.language-trigger:focus-visible{border-color:#0872f5;outline:none}.market-menu,.language-menu{position:absolute;right:0;top:calc(100% + 9px);display:grid;min-width:180px;overflow:hidden;border:1px solid #c8def6;border-radius:14px;background:#fff;box-shadow:0 16px 32px #08285126;z-index:40}.market-menu a,.language-menu a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 13px;color:#173554;font-size:.88rem;font-weight:750}.market-menu a:hover,.market-menu .selected,.language-menu a:hover,.language-menu .selected{background:#edf6ff;color:#0866f5}.market-menu .selected svg,.language-menu .selected svg{color:#0c7a43}@media(max-width:1320px){.header-social{display:none}.desktop-nav{gap:10px}.header-inner{gap:10px}}@media(max-width:1180px){.desktop-market-controls{display:none}.mobile-market-controls{display:flex;padding:5px 8px 10px;border-bottom:1px solid #e1ecf8}.market-trigger,.language-trigger{padding:8px 9px;font-size:.75rem}.mobile-market-controls a{padding:11px 13px}.mobile-market-controls .market-menu,.mobile-market-controls .language-menu{right:auto;left:0}.mobile-nav .mobile-market-controls{display:flex}}
+
+
+.mobile-brand-wordmark,
+.header-language-mobile {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .site-header {
+    background: #080F17;
+    border-bottom-color: #416572;
+  }
+
+  .site-header .header-inner {
+    width: min(var(--container), calc(100% - 24px));
+    min-height: 64px;
+    gap: 8px;
+  }
+
+  .site-header .brand-mark img,
+  .site-header .header-actions {
+    display: none;
+  }
+
+  .site-header .brand-mark {
+    flex: 0 0 auto;
+  }
+
+  .mobile-brand-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #F8FAFC;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(15px, 4.2vw, 22px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: .045em;
+    white-space: nowrap;
+  }
+
+  .mobile-brand-accent {
+    color: #39C6E4;
+  }
+
+  .header-language-mobile {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .language-switcher-compact {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid #416572;
+    border-radius: 9px;
+    background: #132532;
+  }
+
+  .language-switcher-compact a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 6px;
+    border-radius: 6px;
+    color: #F8FAFC;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .language-switcher-compact a.selected {
+    background: #BFF0F8;
+    color: #080F17;
+  }
+
+  .site-header .mobile-menu-toggle {
+    flex: 0 0 40px;
+    background: #132532;
+    border-color: #416572;
+    color: #F8FAFC;
+  }
+
+  .site-header .mobile-nav {
+    background: #080F17;
+    border-color: #416572;
+    color: #F8FAFC;
+  }
+
+  .site-header .mobile-market-controls {
+    border-bottom-color: #416572;
+  }
+
+  .site-header .mobile-market-controls .market-trigger,
+  .site-header .mobile-nav-group > button,
+  .site-header .mobile-nav-links a {
+    background: #132532;
+    color: #F8FAFC;
+  }
+
+  .site-header .mobile-market-controls .market-trigger {
+    border-color: #416572;
+  }
+
+  .site-header .mobile-nav-links a:hover,
+  .site-header .mobile-nav-group > button:hover,
+  .site-header .mobile-nav-group > button:focus-visible {
+    background: #1D3544;
+    color: #39C6E4;
+  }
+
+  .site-header .mobile-nav-netaversa {
+    background: #132532;
+    color: #39C6E4;
+    border-color: #416572;
+    box-shadow: none;
+  }
+}

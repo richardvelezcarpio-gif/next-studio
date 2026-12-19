@@ -6,7 +6,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { languageHref, LOCALE_COOKIE, type Market } from "@/lib/market-routing";
 
-export function LanguageSwitcher({ locale, market = "us" }: { locale: "en" | "es"; market?: Market }) {
+export function LanguageSwitcher({ locale, market = "us", compact = false }: { locale: "en" | "es"; market?: Market; compact?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -23,6 +23,19 @@ export function LanguageSwitcher({ locale, market = "us" }: { locale: "en" | "es
     document.cookie = `${LOCALE_COOKIE}=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax`;
     setOpen(false);
   };
+  if (compact) {
+    return (
+      <div className="language-switcher-compact" role="group" aria-label={locale === "es" ? "Seleccionar idioma" : "Select language"}>
+        <Link href={englishHref} prefetch={false} onClick={() => remember("en")} aria-current={locale === "en" ? "true" : undefined} aria-label="English" className={locale === "en" ? "selected" : undefined}>
+          <span aria-hidden="true">🇺🇸</span> EN
+        </Link>
+        <Link href={spanishHref} prefetch={false} onClick={() => remember("es")} aria-current={locale === "es" ? "true" : undefined} aria-label="Español" className={locale === "es" ? "selected" : undefined}>
+          <span aria-hidden="true">🇪🇨</span> ES
+        </Link>
+      </div>
+    );
+  }
+
   const selected = locale === "en" ? "English" : "Español";
   return <div className="language-switcher" ref={root}>
     <button type="button" className="language-trigger" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-haspopup="menu" aria-label={locale === "es" ? "Seleccionar idioma" : "Select language"}>
